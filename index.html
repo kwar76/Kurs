@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Kurs">
+<meta name="theme-color" content="#ff4f1f">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAQL0lEQVR42u2daZBc1XmGn3Pu7WX20Yx2hBgJ5CAJkB0QIAMWqxIFzBJwgJgKi3EMhWMoh3hhsSlMXE4lwTaQALaRq8BBYXVAtgwyKIHYMgYRgREIJCTEANJgLbNv3feekx/3jmY06p5N3T19e7639KOrNdUqzX36O99+lD3vMESiTNLyKxAJHCKBQyRwiAQOkcAhEjhEAodI4BAJHCKBQyQSOEQCh0jgEAkcIoFDJHCIBA6RwCESOEQCh0gkcIgEDpHAIRI4RAKHSOAQCRyiiMqVX8E4S6n+19YKHAKEQmkUWIvnYU3wLm4MpVBgTDGAInAUHAutSafo6cIYHJeaemIJAGto3oWXwlqS5cSTYDFG4JgYchxSvXR3Uj+d489i0cnM/gQz51JeAeD7NG6mqZGNv+P13/DRNpwY5ZX4PoyPFVGyvKVw50h7M1NncfYVLLuUyTOG+vmudtat5sn72byBymq0i/EFjpKMCDVemp5uzvwrrv42ddOgz6tQoAYEjLbvENEOgJfmsbtZ+QO8FGUV+L7AUXJkpHpIlPGlO1h2KYDvoZ39gpQDZS3G4GhQbFrPndfTuJnK6gLzIXDk9ber8VJUVPOdlcxbhO+j9TBYDJLv4bh0tPKtv+atVyivKuT5IkmwvMripbnpx8xbhJfGcUZHBuC4+B6VNdz2EJNnkurZ7xgSOCIbm7i07eXyb3LMSXhp3NjYP8f3qK7jH/4NL13IyEXgyJur0dXGolP43JcxPo57sJz5HotO4i+vpaPlYD9N4CiGI4Uv3Bo+yNGeJhkelIM1fP6rTJ1NqicHHyhwjJPZcOhs4/gzWXgCxg/j0oPPlBhDRQ2fvZLujtx8psAxHkEKGJ/TL8pxLU1psCw9n6pJ+GmBI5rJ0HSaSdM45qT+dFau/BgL02dz+NH0dKO1wBFFOHo49AhqJ2Ntjp0D46M0Rx6LlypATCtw5OFQ8T2mHRq6kPnQjAYQhzSilsP3aZifl+adwA4ddiRuLF/kCRx5V16LIIXKoAsc+dGY86Ej/XA5VohserTp/b6gNqcKzqmm9/HTBciDCRzk/vk5Lh9tzX2osk8fbsX4BTAeAkfO4TDEEny0na42tM6xTxqEr1vfwI0VoANZ4MiD5YjF+eMHvL0Ba3MZU1iLVrTs4p0NJMokWolsj4/xePEplMplgT04StavZfcOYnGxHJGNYyuqeeG/2PkeWudmvMBalMb3+PmPiCcKM9UicOSnWu+4dLbys39FqdzYf2PQmjUr2fx/lFUUZp5F4Mib8aiaxJqHWbca56AHCwIyPm7kgdspqyrYpJPAkc+wpayCH95I0/sHVWcxBiwK/uXv6GgpTJwicBQgbEnQ3MQ9X8f3x+iZGh+t0Q73fIPXXqSippDd5zIOmf9mwfrpOM6oH6o14TBtRyv3fJ3nH6GqDt9DZmVLxfNIU1nDxdePNJVuLViMDeetHc2GF7j3ZrZtpGZygckQOMjzaMIelv8NM+cM1UlqbehDhKORiuAHG9/h5/ezZiXWjgsZAkeeHVInxrJLGH7Gus+odLax92PefpWXnmXDi7TtpaoWpcaFDIEjzw3oJyzjqCUYk9lsGINSbN/EvTdTVo6XpnELHa20N6M1ZZXU1ON747jFReAgjw3o513d55RmcVaVZtUKfvsLquswhngC7VBThwVjxstgCBx57ufo7mDeJzl6CdZmbhM3BqX58F3WPs60Q8MqjDVYCr9qQfIchW0j9Tw+dx3xJMZkjlOsQSmee4T2ZpTG9zF+GK3IqslSJqO3hxlz+PTyrGbDWrRDezPPP17grQoCx3i7ot0dLL+MRHnocmYeP1GsfpAd24gni23DpMCRN7OR6mFGA2dfntVsYNEOXoq1T5AsH999gQJHwc3GkuVUTcpqNnyDUrz4NNs2kiwvQEOXwEGx5Mur6jj/i0N1F2uN7/Hk/YWsrwocjH++vKONk8/hkMOxJksE66MUb73C1j8UrGdH4CiCtJeXpno4s4HCGh69qzCzBQJH8SS+2vnTpRx+NNZkHoEPmjO2bmT9f1NRXbQRrMCRh3y5hVPO7a+yZtOvHirMAgWBo5gSX7OO4IRloDKX2axBOzQ1svZxKqqKJ0cucBQggu1k6fkkyzFelsSXAXj9N7S34MSKKk0ucJDfnQjJcj79F0MtDgzOkecfw3WLPIIVOHKd+FqwmHnHDNW6oTUfbGbzBpIVxe+KChy5c0V9n2WXonTWdGfw/nOP0d5csBWzAkfR7A48/sysuwOtRbt0d/DiU5RVRsVsCBy5OFO62jlxGTWTw+xn5tYNePPlIq/BChzkvos4nuCsS4Y7eODZ/4gQFgJHLlYt9HTRMJ8Fi8P+nczpDc3O7bz6P5RVFnkxReDIacq8t4fPnDvUqHRAw+/X0LobNxrpDYEjR5W2msmcemEISjanxHisfaIwu3gEjqKqtH2G6bPDVvJsBfo3X2bLa0Xe9CVw5KfSNvBWxwOnqIG1T5DujUSlTeDIdaXNDpHe0LQ3s35ttNIbAkcBKm0+SvG7Z9j5XrTSGwIHBaq0PfdI8feKChzjVWl7LUKVNoFDKm0Ch1TaBA6ptAkcSKUN2c8xaiOv9H6bCyx5rF+UeqWtZOBQOJp0it5uHLc/XNQOjtvHx4B1W9h+ZsYM08BKm+9l9jSNwdFhpa12yrhv55l4cATXM7e2MHkGi06mZRe7d+K4WOhup7M1zDH4Pr4XzpVpp7825rj9/d+jgEnhe6VdaYs+HMH1i0pxxU0sv4z6GRhDZxtKoaA5AMUBxR8/pOn98Pu96yN2bg+ZaN7FntHDFOTCT7uQ6bOzro4M3t/4MlteK/5R2JKDI7AZSvHdR1l4Qn+6qao2/IGKGmYdwbDbxMcAUyyB1px6wTD7iumrtJVXgcBR4Oar7jauvIWFJ5BO4cbQer8jgAHTiAP9CaX6B5fHBlPwD1XUDJneiHalLcpwaIfOVo4/i4uvx/eIxfudU0Wm19m/4GOGaeiCi+OGlbZx2jk8kS2HRWkuuQGtMfagIp0xwzTEhY/Rr7RFFo59ZuOoE4daJZ6nsFmN7L6ciFfaopshtSjNxV8p3sxp9Ctt0YQjWCW++IyhVomP7707QR0/4pW2iFqOgWbDDvX1DXanDLtBJedmQyk2reejaFfaIuhz9HsbQ5sNO7iJtz8HtT8r/U6l2s/BHOPt4hZj0fDkfWhFCcktHbMRZLHKKtEaa4gniScZ9VV7o4EpOFCMhxvnVw/x0jPU1EdiZU+pwDESsxE8yI4WbjyXVA+xOL5HeRUzGkBhPKom0TA/TEUMfF1RxYyGML0xBpgCbnScDS+w4juUV0U9Xx45yzECs2EMjsMvH+TDd6muo7MNFK17+WBLPz1BSsqC1rix8M14gur68G6U0cEEbgzj07iZNQ/zzMO4Lk4s6pW2SMExQrMRJK1XraCiGq1RsfC/lijLdDQMODKMpW1PeF6MHKbAA02W4fvsaaK3i8raoUabBI7xNxtN2wf3T9gRHP/Bgx81TNC2FyAWJ5EsJT8jInCM1myM7eKSgY7n6GDaZ2NKk4wiz3OMzGwoFZqNwiQYBuZRSiWfEQXLETSEBvZcO3Q0D5MSPXizISp2OJRCOxifVC9eCt8LzYTvjd3bEEUfDoXjkOqhq5lkOTMbmHoocxdSWUM6Rf10jlqSvclbzEYJwxFYi9bdzGjggmtY8ufMXbhfvDB0SlvMRsnC4bh0tRNPcsVNnHMVtZP7H3n/3IDCyX7/u5iN0oTDcWndzYLFfPmf+cQnQ/cicEW1HmkRxHFYLWajxOBwXFr3cM5VXHMHyXJ8r29yZJTNE7t38PQKKsRslEyeI7AZ51zJDXeSLA87ckdbKA/GlD/YQtP7xBIln2yYGHAE8+nzF3PtP2LM2Bu6tIMxfGopF3yJ1r0l05M3keFQGJ9YnK/+kEQZZL/H2/j4Hr6H72e1CkphLV/8NnMX0tM5Uk9FVKRwOA7tzVxyA3MWhH5Gtlx44II4Lo4TzrcdmARTCmtIlHPd90q4tDExHNLgEu+Zczj3C+FVZ9mi055OXv8tWzeCZeosPrWU+unh3w5yTYI0yaKTOf4sfv8sFTXimUYTDu3QtZeLrqOyNvPmAt/HcVizkge/x+6dpHsBtEv1JJZfxlW3op2sl7WedzUvPSsPMrLHivFJVrBkOWR6wEHS4v5b+adradlNeRW1U6idQnUtXoqV3+cbF9HbxaDyejBhZi0LFnPIXFLdY20PFo0jHEqT6mXmXBr+BMsBDeI+WvP8ozx6NzX1xBP7OaTaoW4ar/yaH92WCQ6FNZRVMv84Uj1R3B8tcCi8FNNmES8bfDRYi9L0dPLT71JWAXZwg661pFPUTWPVA7z7OloPdiwCXGbPCzd2iKIHh+8xZ36Gr34wC/SHdezeQSKZvXVbYQ3/uyqz8QAa5pfM7PLE8zmspaouQ2dG8DjffYN0L0OMKgf58m0b+yfZB6mqDqWjdc+NwLG/bzHMOpzhcmhDGAYJYqMNxxCF06mzhsmjK4X1mTIrw7ESyEvLg4wmHNbiuGx9I8OhEDBx3OlU1+Glsl8/AL7PKZ/dt/518MG07c2I3nYjlsPixti1Ay89+PErhfGpncLZl9PeihMj4yhAWwvHnsbRS8L9rwfuCt75npRXogmHMcQTNG7h48a+Wsn+WRBjuOImjjudPTtwHBwX7aCd8HV7M3VT+fu7iCexB5gOrfFSvPUKsUSJzalOGJ/DidHRzPq1GWYGlQr/3PYQF1xDRytte+lspbOVthZadnPMSXx/NdNmZzAbxkfB9k1sf7sENsIWoZQ977BCJEl7u5h7FD9YjXbRarAB2Jcce3s9655h20asZcohnPhnLD4Dx8Vmun4xqMjc/TWe/jHV9dIsGE04gpJ96x5ufoDTLsxcewtcy6w3VOjMC9p2vMe1p6ICEyh5jqjmOQxlFay4g7Y9aCfDERAcLsbg+2GfmPExfoZ9PQNhuu8WejrRrpARZTisJV5G03buvSVcXp4xY6E1joPWaB26pRkzp14ax+EXP2XdL6mUTo4S6CH1ParrWfMwq1aEm0/GVg3x0rgxNm/gvluprJUgpVS6z32P6jr+/Zs887Ow73xUX/rguHFjbFrPtz6P6mvpEJXOCoZkOXd+hbtupKsjbCUf1ooEvkhw3Dz1E752AZ1txOISvpZEtHLgqoW2vRx+FH97O8eeNmAW0hzQ8KH6Ky+N7/CT21m3msqaoa7tFEUYjn0DTt2dWMNxZ3DOFRy9hPKqrIfR5tf49X+y9nG6O6is6RupFZUqHEFsYqGrHSwz53DksRw6jzkLqawJHc8tr9O0nU2v0riZVA/lVTiuxCYTA46BtdlUD6kefA831p/YSKfQiliCRBla4xvJZzCxNvsEliAWJ54MR9n6b8TR4fJoa2R4aQLvBLM20zI/cTllm6BI4BAJHCKBQyRwiAQOkUjgEAkcIoFDJHCIBA6RwCESOEQCh0jgEAkcIpHAIRI4RAKHSOAQCRwigUMkcIgEDpHAIRI4RKL/B2IJRVBC5u6XAAAAAElFTkSuQmCC">
+<link rel="icon" href="data:image/png;base64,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">
+<title>Kurs – planer tras</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+<style>
+/* VOICE: a shipped courier tool, calm and fast to read with one hand
+   IDEA: a dispatch slip pinned under a live map
+   PICTURE: the map with numbered pins and the drawn route
+   COLOUR and TYPE: traffic-cone orange on white/asphalt, Archivo throughout
+   LAYOUT: map on top, scrolling panel below, big thumb buttons */
+:root{color-scheme:light dark;--bg:light-dark(#f4f3ee,#101214);--card:light-dark(#fff,#1b1e22);--ink:light-dark(#14161a,#eef0f2);--mute:light-dark(#646a72,#9aa2aa);--line:light-dark(#e2e0d8,#2b3036);--acc:#ff4f1f;--ok:#138a52;--bad:#d0342c;--route:#1d6bff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Archivo,system-ui,-apple-system,sans-serif;display:grid;grid-template-rows:40dvh minmax(0,1fr);height:100dvh;overflow:hidden;-webkit-tap-highlight-color:transparent}
+#mapwrap{position:relative}
+#map{position:absolute;inset:0;background:#dcdcd4}
+.top{position:absolute;z-index:500;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 10px) max(env(safe-area-inset-right),12px) 0 max(env(safe-area-inset-left),12px);pointer-events:none}
+.brand,.tabs{pointer-events:auto;background:var(--card);border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.brand{display:flex;align-items:center;gap:8px;padding:8px 12px;font-weight:800;font-size:18px}
+.brand svg{width:24px;height:24px}
+.tabs{display:flex;padding:4px}
+.tabs button{border:0;background:none;color:var(--ink);font:600 15px Archivo,sans-serif;padding:9px 16px;border-radius:10px;min-height:40px}
+.tabs button[aria-pressed=true]{background:var(--acc);color:#fff}
+#panel{overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--bg);border-radius:20px 20px 0 0;margin-top:-18px;position:relative;z-index:600;box-shadow:0 -6px 20px rgba(0,0,0,.12);padding:16px max(env(safe-area-inset-right),16px) calc(env(safe-area-inset-bottom) + 28px) max(env(safe-area-inset-left),16px)}
+section{max-width:640px;margin:0 auto;display:grid;gap:14px}
+h2{margin:0;font-size:20px;line-height:1.15}
+small{display:block;color:var(--mute);font-size:13.5px}
+button,.btn{font:600 16px Archivo,sans-serif;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-align:center}
+button:disabled{opacity:.4}
+button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--route);outline-offset:2px}
+.primary{background:var(--acc);border-color:var(--acc);color:#fff}
+.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.bad{background:var(--card);border-color:var(--bad);color:var(--bad)}
+.danger{color:var(--bad)}
+.ghost{background:transparent}
+.big{min-height:56px;font-size:17px;width:100%}
+.link{border:0;background:none;min-height:36px;padding:4px 6px;color:var(--route);font-size:15px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row{display:flex;align-items:center;gap:12px}
+.grow{flex:1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.start{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 10px 10px 14px}
+.start b,.stop b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pin{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;font:800 13px/1 Archivo,sans-serif;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);flex:none}
+.pin.done{background:var(--ok)}.pin.fail{background:var(--bad)}.pin.start{background:#14161a}
+.pin.next{width:40px;height:40px;font-size:16px;box-shadow:0 0 0 6px rgba(255,79,31,.3),0 2px 6px rgba(0,0,0,.35)}
+.pin.sm{width:28px;height:28px;box-shadow:none;border:0}
+.pin.big{width:48px;height:48px;font-size:19px;box-shadow:none;border:0}
+.search{position:relative;display:grid;gap:8px}
+input,select,textarea{font:16px Archivo,sans-serif;width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:12px 14px;min-height:48px}
+input[type=search]{font-size:17px;min-height:54px;border-width:2px}
+.tag{display:flex;align-items:center;justify-content:space-between;background:var(--ink);color:var(--bg);border-radius:10px;padding:2px 4px 2px 12px;font-size:14px;font-weight:600}
+.tag .link{color:var(--bg);text-decoration:underline}
+#res{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+#res:empty{display:none}
+#res li+li{border-top:1px solid var(--line)}
+#res button{border:0;border-radius:0;width:100%;justify-content:flex-start;text-align:left;display:block;padding:10px 14px}
+.muted{padding:12px 14px;color:var(--mute)}
+.lhead{display:flex;justify-content:space-between;align-items:center;margin-top:4px}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.stop{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.stop.done,.stop.fail{opacity:.7}
+.sbtn{border:0;background:none;width:100%;justify-content:flex-start;text-align:left;padding:10px 12px;gap:12px;font-weight:400}
+.note{color:var(--ink);font-style:italic;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.edit{padding:0 12px 12px;display:grid;gap:10px}
+.edit label,.set label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+.tools{display:flex;gap:8px;flex-wrap:wrap}.tools>*{flex:1 1 auto}
+.emptyli{color:var(--mute);background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:18px;text-align:center}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--ink);color:var(--bg);border-radius:16px;padding:14px 6px;text-align:center}
+.sum b{font-size:clamp(18px,5vw,24px);white-space:nowrap}.sum small{color:inherit;opacity:.7}
+.hint{margin:0;font-size:14px;color:var(--bad)}
+.set summary{font-weight:600;cursor:pointer;min-height:28px}
+.set[open]{display:grid;gap:12px}
+.credit{text-align:center;font-size:13px;color:var(--mute);margin:0}
+.pbar{height:10px;background:var(--line);border-radius:6px;overflow:hidden}.pbar i{display:block;height:100%;background:var(--ok);transition:width .4s}
+.ptxt{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);margin-top:6px;gap:10px}
+.next{display:grid;gap:12px;border:2px solid var(--acc)}
+.nhead{display:flex;gap:14px;align-items:flex-start}
+.next h2{font-size:clamp(22px,6vw,28px);margin-top:2px}
+.next p{margin:2px 0 0;color:var(--mute)}
+.dnote{background:light-dark(#fff4d6,#3a3220);color:var(--ink)!important;border-radius:10px;padding:10px 12px;margin:0!important}
+.reasons{display:grid;grid-template-columns:1fr 1fr;gap:8px}.reasons p{grid-column:1/-1;margin:0;font-weight:600}
+.fin{text-align:center;display:grid;gap:10px}.fin p{margin:0}
+.mini{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.mini li{display:flex;align-items:center;gap:10px;padding:8px 10px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.mini li span.grow{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mini .link{min-height:32px}
+h3{margin:6px 0 0;font-size:15px;color:var(--mute);font-weight:600}
+#busy{position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.45);display:grid;place-items:center}
+#busy[hidden],#toast[hidden]{display:none}
+#busy div{background:var(--card);border-radius:16px;padding:18px 22px;display:flex;gap:12px;align-items:center;font-weight:600}
+.spin{width:22px;height:22px;border:3px solid var(--line);border-top-color:var(--acc);border-radius:50%;animation:r .8s linear infinite}
+@keyframes r{to{transform:rotate(1turn)}}
+@media (prefers-reduced-motion:reduce){.spin{animation-duration:3s}.pbar i{transition:none}}
+#toast{position:fixed;z-index:1900;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 18px);background:#14161a;color:#fff;border-radius:14px;padding:6px 6px 6px 16px;display:flex;align-items:center;gap:10px;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:92vw;font-size:15px}
+#toast button{min-height:40px;background:transparent;color:#ffb199;border:0}
+.leaflet-container{font-family:Archivo,sans-serif}
+.leaflet-bottom{bottom:18px}
+</style>
+</head>
+<body>
+<div id="mapwrap">
+  <div id="map" role="application" aria-label="Mapa trasy"></div>
+  <header class="top">
+    <div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#ff4f1f"/><path d="M6.5 17.5c2-4 6-1 7.5-5s1.5-5 3.5-6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="6.5" cy="17.5" r="2.2" fill="#fff"/><circle cx="17.5" cy="6.5" r="2.2" fill="#fff"/></svg>Kurs</div>
+    <nav class="tabs"><button data-act="tab" data-tab="plan">Planuj</button><button data-act="tab" data-tab="drive">Jedź</button></nav>
+  </header>
+</div>
+<main id="panel">
+  <section id="plan">
+    <div id="startBox"></div>
+    <div class="search">
+      <div id="modeTag" class="tag" hidden>Ustawiasz punkt startowy <button class="link" data-act="cancelStart">Anuluj</button></div>
+      <input id="q" type="search" autocomplete="off" autocorrect="off" enterkeyhint="search" aria-label="Wyszukaj adres">
+      <ul id="res"></ul>
+    </div>
+    <div class="lhead"><h2 id="count"></h2><button class="link danger" data-act="clear" id="clr">Nowa trasa</button></div>
+    <ol id="list"></ol>
+    <div id="sum" class="sum" hidden></div>
+    <p id="approx" class="hint" hidden>Serwer tras nie odpowiedział – czasy i dystanse są szacunkowe, a linia na mapie biegnie na wprost.</p>
+    <button id="opt" class="primary big" data-act="opt">Optymalizuj trasę</button>
+    <button id="keep" class="ghost" data-act="keep" hidden>Przelicz czasy bez zmiany kolejności</button>
+    <details class="card set">
+      <summary>Ustawienia</summary>
+      <label>Aplikacja do nawigacji<select data-set="nav"><option value="apple">Mapy Apple</option><option value="google">Google Maps</option><option value="waze">Waze</option></select></label>
+      <label>Koniec trasy<select data-set="end"><option value="any">Na ostatnim przystanku</option><option value="start">Powrót do punktu startowego</option></select></label>
+      <label>Czas obsługi przystanku (min)<input data-set="svc" type="number" min="0" max="60" inputmode="numeric"></label>
+      <label>Kraj wyszukiwania adresów<select data-set="cc"><option value="pl">Polska</option><option value="de">Niemcy</option><option value="cz">Czechy</option><option value="sk">Słowacja</option><option value="lt">Litwa</option><option value="gb">Wielka Brytania</option><option value="">Wszystkie kraje</option></select></label>
+    </details>
+    <p class="credit">Adresy © OpenStreetMap (Nominatim) · trasy OSRM</p>
+  </section>
+  <section id="drive" hidden>
+    <div id="prog"></div>
+    <div id="next"></div>
+    <div id="up"></div>
+    <button class="ghost" data-act="reopt">Przelicz resztę trasy od mojej lokalizacji</button>
+  </section>
+</main>
+<div id="busy" hidden><div><span class="spin"></span>Liczę najszybszą trasę…</div></div>
+<div id="toast" hidden></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script>
+{
+const OSRM='https://router.project-osrm.org',NOM='https://nominatim.openstreetmap.org';
+const REASONS=['Nikogo nie ma','Zły adres','Brak dostępu','Odmowa odbioru','Uszkodzona paczka','Inny powód'];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,10);
+const KEY='kurs.v1';
+const DEF={start:null,stops:[],route:null,dirty:false,set:{nav:'apple',cc:'pl',svc:2,end:'any'},tab:'plan',mode:'stop'};
+let S=load(),found=[],open=null,failFor=null,undo=null,armClear=false,tmr=0,ctl=null,ttm=0;
+
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.stops))return{...DEF,...s,set:{...DEF.set,...s.set}}}catch(e){}return JSON.parse(JSON.stringify(DEF))}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function pl(n,a,b,c){const d=n%10,h=n%100;return n===1?a:(d>=2&&d<=4&&(h<10||h>=20))?b:c}
+function fmtDur(s){const m=Math.round(s/60);return m<60?m+' min':Math.floor(m/60)+' h '+(m%60)+' min'}
+function fmtKm(m){return m<1000?Math.round(m)+' m':(m/1000).toFixed(m<10000?1:0).replace('.',',')+' km'}
+function hm(t){if(!t)return'';const d=new Date(t);return d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')}
+function navName(){return{apple:'Mapy Apple',google:'Google Maps',waze:'Waze'}[S.set.nav]}
+function navUrl(s){const ll=s.lat.toFixed(6)+','+s.lng.toFixed(6);
+  if(S.set.nav==='google')return'https://www.google.com/maps/dir/?api=1&travelmode=driving&destination='+ll;
+  if(S.set.nav==='waze')return'https://waze.com/ul?navigate=yes&ll='+ll;
+  return'https://maps.apple.com/?dirflg=d&daddr='+ll}
+function label(x){const a=x.address||{};const st=[a.road||a.pedestrian||a.footway||a.square||a.place,a.house_number].filter(Boolean).join(' ');
+  const city=a.city||a.town||a.village||a.hamlet||a.suburb||'';const parts=String(x.display_name||'').split(',').map(v=>v.trim());
+  return{title:st||x.name||parts[0]||'Adres',sub:[a.postcode,city].filter(Boolean).join(' ')||parts.slice(1,3).join(', ')}}
+
+/* ---------- map ---------- */
+const map=L.map('map',{zoomControl:false}).setView([52.07,19.48],6);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
+const layer=L.layerGroup().addTo(map);
+function pin(t,cls){return L.divIcon({className:'',html:'<div class="pin '+cls+'">'+esc(t)+'</div>',iconSize:cls.includes('next')?[40,40]:[30,30],iconAnchor:cls.includes('next')?[20,20]:[15,15]})}
+function drawMap(fit){layer.clearLayers();const pts=[];const nx=S.stops.find(s=>s.status==='todo');
+  if(S.route&&S.route.geo)L.polyline(S.route.geo,{color:'#1d6bff',weight:5,opacity:.85}).addTo(layer);
+  if(S.start){L.marker([S.start.lat,S.start.lng],{icon:pin('S','start'),zIndexOffset:-100}).addTo(layer);pts.push([S.start.lat,S.start.lng])}
+  S.stops.forEach((s,i)=>{L.marker([s.lat,s.lng],{icon:pin(i+1,s.status+(s===nx?' next':'')),zIndexOffset:s===nx?1000:0}).addTo(layer).on('click',()=>{S.tab='plan';open=s.id;render();const el=document.querySelector('[data-id="'+s.id+'"]');el&&el.scrollIntoView({block:'center',behavior:'smooth'})});pts.push([s.lat,s.lng])});
+  if(fit&&pts.length)pts.length===1?map.setView(pts[0],15):map.fitBounds(pts,{padding:[50,50]})}
+
+/* ---------- geocoding ---------- */
+async function geo(q){if(ctl)ctl.abort();ctl=new AbortController();$('#res').innerHTML='<li class="muted">Szukam…</li>';
+  try{const cc=S.set.cc?'&countrycodes='+encodeURIComponent(S.set.cc):'';
+    const r=await fetch(NOM+'/search?format=jsonv2&addressdetails=1&limit=6&accept-language=pl'+cc+'&q='+encodeURIComponent(q),{signal:ctl.signal});
+    const j=await r.json();found=j.map(x=>({...label(x),lat:+x.lat,lng:+x.lon}));if(found.length)renderRes();else $('#res').innerHTML='<li class="muted">Nie znaleziono adresu. Dodaj numer domu i miasto.</li>'}
+  catch(e){if(e.name!=='AbortError'){found=[];$('#res').innerHTML='<li class="muted">Nie mogę połączyć się z wyszukiwarką adresów. Sprawdź internet.</li>'}}}
+function renderRes(){
+  $('#res').innerHTML=found.length?found.map((f,i)=>'<li><button data-act="pick" data-i="'+i+'"><b>'+esc(f.title)+'</b><small>'+esc(f.sub)+'</small></button></li>').join(''):''}
+function add(p){if(!p)return;if(S.mode==='start'){S.start={title:p.title,sub:p.sub,lat:p.lat,lng:p.lng};S.mode='stop';toast('Ustawiono punkt startowy')}
+  else{S.stops.push({id:uid(),title:p.title,sub:p.sub,lat:p.lat,lng:p.lng,note:'',status:'todo',reason:'',at:0,eta:0,leg:null});toast('Dodano: '+p.title)}
+  S.route=null;clearLegs();found=[];$('#q').value='';$('#res').innerHTML='';render();drawMap(true)}
+function locate(){return new Promise((ok,no)=>{if(!navigator.geolocation)return no(new Error('geo'));
+  navigator.geolocation.getCurrentPosition(p=>ok({title:'Moja lokalizacja',sub:'Pozycja z GPS',lat:p.coords.latitude,lng:p.coords.longitude}),no,{enableHighAccuracy:true,timeout:12000,maximumAge:30000})})}
+
+/* ---------- routing ---------- */
+function coordStr(p){return p.map(x=>x.lng.toFixed(6)+','+x.lat.toFixed(6)).join(';')}
+async function table(p){const r=await fetch(OSRM+'/table/v1/driving/'+coordStr(p)+'?annotations=duration,distance');const j=await r.json();
+  if(j.code!=='Ok'||!j.durations||j.durations.length!==p.length)throw new Error('table');return{d:j.durations.map(r=>r.map(v=>v==null?1e7:v)),m:j.distances.map(r=>r.map(v=>v==null?0:v))}}
+async function route(p){const r=await fetch(OSRM+'/route/v1/driving/'+coordStr(p)+'?overview=full&geometries=geojson');const j=await r.json();
+  if(j.code!=='Ok')throw new Error(j.code);const R=j.routes[0];return{geo:R.geometry.coordinates.map(c=>[c[1],c[0]]),legs:R.legs.map(l=>({dur:l.duration,dist:l.distance}))}}
+function hav(p){const rad=x=>x*Math.PI/180;const m=p.map(a=>p.map(b=>{const h=Math.sin(rad(b.lat-a.lat)/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(rad(b.lng-a.lng)/2)**2;return 2*6371e3*Math.asin(Math.sqrt(h))*1.35}));return{m,d:m.map(r=>r.map(v=>v/11))}}
+function solve(D,back){const n=D.length,left=new Set();for(let i=1;i<n;i++)left.add(i);
+  let p=[],cur=0;while(left.size){let b=-1,bd=Infinity;for(const j of left)if(D[cur][j]<bd){bd=D[cur][j];b=j}p.push(b);left.delete(b);cur=b}
+  const cost=a=>{let c=0,x=0;for(const y of a){c+=D[x][y];x=y}return back?c+D[x][0]:c};
+  let best=cost(p),imp=true,g=0;const L=p.length;
+  while(imp&&g++<30){imp=false;
+    for(let i=0;i<L-1;i++)for(let k=i+1;k<L;k++){const q=p.slice(0,i).concat(p.slice(i,k+1).reverse(),p.slice(k+1));const c=cost(q);if(c<best-.5){p=q;best=c;imp=true}}
+    for(let i=0;i<L;i++)for(let j=0;j<L;j++){if(i===j)continue;const q=p.slice();const x=q.splice(i,1)[0];q.splice(j,0,x);const c=cost(q);if(c<best-.5){p=q;best=c;imp=true}}}
+  return p}
+function clearLegs(){S.stops.forEach(s=>{if(s.status==='todo'){s.leg=null;s.eta=0}})}
+async function optimize(origin,keep){
+  const todo=S.stops.filter(s=>s.status==='todo'),rest=S.stops.filter(s=>s.status!=='todo');const o=origin||S.start;
+  if(!todo.length)return toast('Brak przystanków do zaplanowania');
+  if(!o)return toast('Najpierw ustaw punkt startowy');
+  if(todo.length>99)return toast('Maksymalnie 99 przystanków naraz');
+  busy(true);
+  try{const pts=[o,...todo],back=S.set.end==='start';let M,road=true;
+    try{M=await table(pts)}catch(e){M=hav(pts);road=false}
+    const ord=keep?todo.map((_,i)=>i+1):(todo.length===1?[1]:solve(M.d,back));
+    const sorted=ord.map(i=>todo[i-1]);S.stops=[...rest,...sorted];
+    const idx=[0,...ord,...(back?[0]:[])],seq=idx.map(i=>pts[i]);let geo=null,legs=null;
+    if(road){try{const r=await route(seq);geo=r.geo;legs=r.legs}catch(e){}}
+    if(!legs){legs=idx.slice(1).map((v,k)=>({dur:M.d[idx[k]][v],dist:M.m[idx[k]][v]}));geo=seq.map(p=>[p.lat,p.lng])}
+    const svc=(+S.set.svc||0)*60000;let t=Date.now(),dur=0,dist=0;
+    sorted.forEach((s,k)=>{s.leg=legs[k];t+=legs[k].dur*1000;s.eta=t;t+=svc});
+    if(back)t+=legs[legs.length-1].dur*1000;legs.forEach(l=>{dur+=l.dur;dist+=l.dist});
+    S.route={geo,dur,dist,end:t,approx:!road};S.dirty=false;open=null;
+    render();drawMap(true);toast(keep?'Przeliczono czasy':'Trasa ułożona w najszybszej kolejności')}
+  finally{busy(false)}}
+
+/* ---------- views ---------- */
+function stopLi(s,i){const o=open===s.id;
+  const meta=s.status==='done'?'Dostarczono o '+hm(s.at):s.status==='fail'?'Nieudane: '+s.reason:(s.leg?fmtDur(s.leg.dur)+' · '+fmtKm(s.leg.dist)+' · ok. '+hm(s.eta):s.sub);
+  return '<li class="stop '+s.status+'"><button class="sbtn" data-act="toggle" data-id="'+s.id+'" aria-expanded="'+o+'"><span class="pin sm '+s.status+'">'+(i+1)+'</span><span class="grow"><b>'+esc(s.title)+'</b><small>'+esc(meta)+'</small>'+(s.note?'<small class="note">'+esc(s.note)+'</small>':'')+'</span></button>'+
+  (o?'<div class="edit"><label>Notatka do przystanku<textarea data-note="'+s.id+'" rows="2" placeholder="np. kod do bramy, piętro, zostawić u sąsiada">'+esc(s.note)+'</textarea></label><div class="tools"><button data-act="up" data-id="'+s.id+'" aria-label="Przesuń wyżej"'+(i?'':' disabled')+'>↑</button><button data-act="down" data-id="'+s.id+'" aria-label="Przesuń niżej"'+(i<S.stops.length-1?'':' disabled')+'>↓</button><a class="btn" href="'+navUrl(s)+'" target="_blank" rel="noopener">Nawiguj</a>'+(s.status!=='todo'?'<button data-act="reopen" data-id="'+s.id+'">Przywróć</button>':'')+'<button class="danger" data-act="del" data-id="'+s.id+'">Usuń</button></div></div>':'')+'</li>'}
+function renderPlan(){const st=S.start;
+  $('#startBox').innerHTML=st?'<div class="row start"><span class="pin sm start">S</span><div class="grow"><b>'+esc(st.title)+'</b><small>'+esc(st.sub||'Punkt startowy')+'</small></div><button class="ghost" data-act="startMenu">Zmień</button></div>'+(S.mode==='startMenu'?'<div class="duo" style="margin-top:8px"><button data-act="here">Moja lokalizacja</button><button data-act="startSearch">Wpisz adres</button></div>':'')
+    :'<div class="row start"><span class="pin sm start">S</span><div class="grow"><b>Skąd ruszasz?</b><small>Ustaw punkt startowy trasy</small></div></div><div class="duo" style="margin-top:8px"><button data-act="here">Moja lokalizacja</button><button data-act="startSearch">Wpisz adres</button></div>';
+  $('#q').placeholder=S.mode==='start'?'Adres punktu startowego…':'Dodaj przystanek – wpisz adres…';$('#modeTag').hidden=S.mode!=='start';
+  const n=S.stops.length,todo=S.stops.filter(s=>s.status==='todo').length;
+  $('#count').textContent=n?n+' '+pl(n,'przystanek','przystanki','przystanków'):'Przystanki';$('#clr').hidden=!n;
+  if(!armClear)$('#clr').textContent='Nowa trasa';
+  $('#list').innerHTML=n?S.stops.map(stopLi).join(''):'<li class="emptyli">Wpisz adres powyżej, żeby dodać pierwszy przystanek. Potem jednym przyciskiem ułożysz je w najszybszej kolejności.</li>';
+  const r=S.route;$('#sum').hidden=!r;
+  $('#sum').innerHTML=r?'<div><b>'+fmtKm(r.dist)+'</b><small>dystans</small></div><div><b>'+fmtDur(r.dur)+'</b><small>sama jazda</small></div><div><b>'+hm(r.end)+'</b><small>koniec ok.</small></div>':'';
+  $('#approx').hidden=!(r&&r.approx);$('#opt').disabled=!todo;$('#opt').textContent=r?'Optymalizuj ponownie':'Optymalizuj trasę';
+  $('#keep').hidden=!(S.dirty&&todo);
+  document.querySelectorAll('[data-set]').forEach(el=>{if(document.activeElement!==el)el.value=S.set[el.dataset.set]})}
+function renderDrive(){const n=S.stops.length,done=S.stops.filter(s=>s.status!=='todo').length,ok=S.stops.filter(s=>s.status==='done').length;
+  const next=S.stops.find(s=>s.status==='todo'),todo=S.stops.filter(s=>s.status==='todo');
+  const left=todo.reduce((a,s)=>a+(s.leg?s.leg.dur:0),0)+todo.length*(+S.set.svc||0)*60;
+  $('#prog').innerHTML=n?'<div class="pbar"><i style="width:'+(done/n*100)+'%"></i></div><div class="ptxt"><span>'+done+' z '+n+' gotowe</span><span>'+(todo.length&&left?'zostało ok. '+fmtDur(left):'')+'</span></div>':'';
+  if(!n)$('#next').innerHTML='<div class="emptyli">Nie masz jeszcze przystanków. Dodaj je w zakładce Planuj.</div>';
+  else if(!next)$('#next').innerHTML='<div class="card fin"><h2>Trasa zakończona</h2><p>'+ok+' '+pl(ok,'dostarczony','dostarczone','dostarczonych')+', '+(done-ok)+' '+pl(done-ok,'nieudany','nieudane','nieudanych')+'.</p><button data-act="tab" data-tab="plan">Wróć do planu</button></div>';
+  else{const i=S.stops.indexOf(next);
+    $('#next').innerHTML='<div class="card next"><div class="nhead"><span class="pin big">'+(i+1)+'</span><div class="grow"><small>Następny przystanek'+(next.eta?' · ok. '+hm(next.eta):'')+'</small><h2>'+esc(next.title)+'</h2><p>'+esc(next.sub)+'</p></div></div>'+(next.note?'<p class="dnote">'+esc(next.note)+'</p>':'')+
+    '<a class="btn primary big" href="'+navUrl(next)+'" target="_blank" rel="noopener">Nawiguj w: '+navName()+'</a>'+
+    (failFor===next.id?'<div class="reasons"><p>Dlaczego się nie udało?</p>'+REASONS.map(r=>'<button data-act="failr" data-r="'+esc(r)+'">'+esc(r)+'</button>').join('')+'<button class="ghost" data-act="failx" style="grid-column:1/-1">Anuluj</button></div>'
+     :'<div class="duo"><button class="ok big" data-act="done" data-id="'+next.id+'">Dostarczone</button><button class="bad big" data-act="fail" data-id="'+next.id+'">Nieudane</button></div>')+'</div>'}
+  const later=todo.slice(1),fin=S.stops.filter(s=>s.status!=='todo');
+  $('#up').innerHTML=(later.length?'<h3>Dalej ('+later.length+')</h3><ul class="mini">'+later.map(s=>'<li><span class="pin sm">'+(S.stops.indexOf(s)+1)+'</span><span class="grow">'+esc(s.title)+'</span><small>'+(s.eta?hm(s.eta):'')+'</small></li>').join('')+'</ul>':'')+
+   (fin.length?'<h3>Zakończone ('+fin.length+')</h3><ul class="mini">'+fin.map(s=>'<li><span class="pin sm '+s.status+'">'+(S.stops.indexOf(s)+1)+'</span><span class="grow">'+esc(s.title)+'<small>'+(s.status==='done'?'Dostarczono '+hm(s.at):esc(s.reason))+'</small></span><button class="link" data-act="reopen" data-id="'+s.id+'">Przywróć</button></li>').join('')+'</ul>':'')}
+function render(){save();document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===S.tab)));
+  $('#plan').hidden=S.tab!=='plan';$('#drive').hidden=S.tab!=='drive';S.tab==='plan'?renderPlan():renderDrive()}
+function busy(on){$('#busy').hidden=!on}
+function toast(msg,withUndo){const t=$('#toast');t.innerHTML='<span>'+esc(msg)+'</span>'+(withUndo?'<button data-act="undo">Cofnij</button>':'');t.hidden=false;clearTimeout(ttm);ttm=setTimeout(()=>{t.hidden=true},withUndo?6000:2800)}
+function mark(s,st,reason){if(!s)return;undo={id:s.id,prev:{status:s.status,reason:s.reason,at:s.at}};s.status=st;s.reason=reason||'';s.at=Date.now();failFor=null;
+  render();drawMap();const nx=S.stops.find(x=>x.status==='todo');if(nx)map.setView([nx.lat,nx.lng],15,{animate:false});$('#panel').scrollTop=0;toast(st==='done'?'Dostarczone':'Oznaczono jako nieudane',true)}
+
+/* ---------- events ---------- */
+$('#q').addEventListener('input',e=>{clearTimeout(tmr);const q=e.target.value.trim();if(q.length<3){found=[];$('#res').innerHTML='';return}tmr=setTimeout(()=>geo(q),700)});
+$('#q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(found[0])add(found[0]);else{clearTimeout(tmr);const q=e.target.value.trim();if(q.length>=3)geo(q)}}});
+document.addEventListener('input',e=>{const id=e.target.dataset&&e.target.dataset.note;if(id){const s=S.stops.find(x=>x.id===id);if(s){s.note=e.target.value;save()}}});
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.set;if(!k)return;S.set[k]=k==='svc'?Math.max(0,Math.min(60,+e.target.value||0)):e.target.value;
+  if((k==='end'||k==='svc')&&S.route){S.dirty=true}render();if(k==='nav')toast('Nawigacja: '+navName())});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=b.dataset.id,s=S.stops.find(x=>x.id===id);
+  switch(a){
+  case'tab':S.tab=b.dataset.tab;failFor=null;render();$('#panel').scrollTop=0;setTimeout(()=>map.invalidateSize(),60);break;
+  case'startMenu':S.mode=S.mode==='startMenu'?'stop':'startMenu';render();break;
+  case'here':toast('Ustalam lokalizację…');try{S.start=await locate();S.mode='stop';S.route=null;clearLegs();render();drawMap(true);toast('Start: Twoja lokalizacja')}catch(err){toast('Brak dostępu do lokalizacji – wpisz adres startu')}break;
+  case'startSearch':S.mode='start';render();$('#q').focus();break;
+  case'cancelStart':S.mode='stop';render();break;
+  case'pick':add(found[+b.dataset.i]);break;
+  case'toggle':open=open===id?null:id;render();if(s&&open)map.setView([s.lat,s.lng],16);break;
+  case'up':case'down':{const i=S.stops.indexOf(s),j=a==='up'?i-1:i+1;if(j<0||j>=S.stops.length)break;[S.stops[i],S.stops[j]]=[S.stops[j],S.stops[i]];if(S.route)S.dirty=true;render();drawMap();break}
+  case'del':S.stops=S.stops.filter(x=>x!==s);open=null;if(S.route)S.dirty=true;render();drawMap();toast('Usunięto przystanek');break;
+  case'opt':optimize(null,false);break;
+  case'keep':optimize(null,true);break;
+  case'reopt':try{toast('Ustalam lokalizację…');const p=await locate();await optimize(p,false);S.tab='drive';render()}catch(err){toast('Brak lokalizacji – liczę od punktu startowego');await optimize(null,false);S.tab='drive';render()}break;
+  case'done':mark(s,'done');break;
+  case'fail':failFor=id;render();break;
+  case'failx':failFor=null;render();break;
+  case'failr':mark(S.stops.find(x=>x.id===failFor),'fail',b.dataset.r);break;
+  case'reopen':if(s){s.status='todo';s.reason='';s.at=0;render();drawMap()}break;
+  case'undo':if(undo){const t=S.stops.find(x=>x.id===undo.id);if(t)Object.assign(t,undo.prev);undo=null;$('#toast').hidden=true;render();drawMap()}break;
+  case'clear':if(!armClear){armClear=true;b.textContent='Na pewno? Dotknij jeszcze raz';setTimeout(()=>{armClear=false;render()},3500)}
+    else{armClear=false;S.stops=[];S.route=null;S.dirty=false;open=null;render();drawMap(true);toast('Wyczyszczono przystanki')}break;
+  }});
+render();drawMap(true);
+window.__kurs={solve,hav,pl,fmtDur,fmtKm};
+}
+</script>
+</body>
+</html>
