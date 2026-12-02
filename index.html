@@ -24,7 +24,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html,body{height:100%}
+html,body{height:100%;overscroll-behavior:none}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Archivo,system-ui,-apple-system,sans-serif;display:grid;grid-template-rows:40dvh minmax(0,1fr);height:100dvh;overflow:hidden;-webkit-tap-highlight-color:transparent}
 #mapwrap{position:relative}
 #map{position:absolute;inset:0;background:#dcdcd4}
@@ -60,7 +60,8 @@ button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible
 .pin.next{width:40px;height:40px;font-size:16px;box-shadow:0 0 0 6px rgba(255,79,31,.3),0 2px 6px rgba(0,0,0,.35)}
 .pin.sm{width:28px;height:28px;box-shadow:none;border:0}
 .pin.big{width:48px;height:48px;font-size:19px;box-shadow:none;border:0}
-.search{position:relative;display:grid;gap:8px}
+.search{position:sticky;top:0;z-index:5;display:grid;gap:8px;background:var(--bg);padding:6px 0 8px;margin-top:-6px}
+#res{overflow-y:auto;-webkit-overflow-scrolling:touch;max-height:55vh}
 input,select,textarea{font:16px Archivo,sans-serif;width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:12px 14px;min-height:48px}
 input[type=search]{font-size:17px;min-height:54px;border-width:2px}
 .tag{display:flex;align-items:center;justify-content:space-between;background:var(--ink);color:var(--bg);border-radius:10px;padding:2px 4px 2px 12px;font-size:14px;font-weight:600}
@@ -592,7 +593,16 @@ function endDrag(){if(!drag)return;const d=drag;drag=null;
   if(!d.moved)return snapTo(SN==='low'?'mid':SN==='mid'?'full':'mid');
   const s=snaps(),proj=curY+d.v*220;let best=SN,bd=Infinity;for(const k in s){const dd=Math.abs(s[k]-proj);if(dd<bd){bd=dd;best=k}}snapTo(best)}
 grip.addEventListener('pointerup',endDrag);grip.addEventListener('pointercancel',endDrag);
-$('#q').addEventListener('focus',()=>{if(!wide()&&SN!=='full')snapTo('full')});
+/* iOS keyboard: put the search field near the top BEFORE the keyboard opens, then undo any page shift Safari adds */
+const vv=window.visualViewport;
+function prepSearch(){if(wide())return;if(SN!=='full')snapTo('full',false);const sc=$('#scroll'),se=$('.search');sc.scrollTop+=se.getBoundingClientRect().top-sc.getBoundingClientRect().top-6}
+function fixVV(){if(wide())return;if(window.scrollY||document.documentElement.scrollTop||document.body.scrollTop){window.scrollTo(0,0);document.body.scrollTop=0}
+  if(document.activeElement===$('#q')&&vv){const r=$('#q').getBoundingClientRect();$('#res').style.maxHeight=Math.max(150,vv.height-(r.bottom-vv.offsetTop)-14)+'px'}}
+$('#q').addEventListener('touchstart',prepSearch,{passive:true});
+$('#q').addEventListener('focus',()=>{prepSearch();setTimeout(fixVV,60);setTimeout(fixVV,400)});
+if(vv){vv.addEventListener('resize',fixVV);vv.addEventListener('scroll',fixVV)}
+addEventListener('scroll',fixVV,{passive:true});
+document.addEventListener('focusout',()=>setTimeout(()=>{fixVV();$('#res').style.maxHeight=''},120));
 addEventListener('resize',()=>{snapTo(SN,false);map.invalidateSize()});
 
 if(!S.date&&(S.stops.length||S.start))S.date=dayMs('today');
