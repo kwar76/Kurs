@@ -123,6 +123,8 @@ h3{margin:6px 0 0;font-size:15px;color:var(--mute);font-weight:600}
 .note2{margin:0;font-size:14px;background:light-dark(#fff0c2,#41381f);border-radius:12px;padding:10px 12px}
 .pin.latec{box-shadow:0 0 0 4px var(--bad),0 2px 6px rgba(0,0,0,.35)}
 .lt{color:var(--bad)}
+.qrow{display:flex;gap:8px}.qrow input{flex:1}
+#mic{width:54px;min-height:54px;padding:0;flex:none;border-width:2px}#mic svg{width:24px;height:24px}#mic.on{background:var(--bad);border-color:var(--bad);color:#fff}
 .addr{color:var(--ink);opacity:.8;font-size:14px}.mini .addr{font-size:13px}
 .pin.tmp{background:var(--route);font-size:18px}
 .mpop{display:grid;gap:4px;font:15px/1.35 Archivo,sans-serif;min-width:200px}.mpop small{color:#666}
@@ -186,8 +188,8 @@ body{display:block}
     <div id="startBox"></div>
     <div class="duo day"><label>Start dnia<input type="time" data-set="day"></label><label>Czas u klienta (min)<input type="number" data-set="svc" min="0" max="240" inputmode="numeric"></label></div>
     <div class="search">
-      <div id="modeTag" class="tag" hidden>Ustawiasz punkt startowy <button class="link" data-act="cancelStart">Anuluj</button></div>
-      <input id="q" type="search" autocomplete="off" autocorrect="off" enterkeyhint="search" aria-label="Wyszukaj adres lub zapisanego klienta">
+      <div id="modeTag" class="tag" hidden><span id="modeTxt"></span> <button class="link" data-act="cancelStart">Anuluj</button></div>
+      <div class="qrow"><input id="q" type="search" autocomplete="off" autocorrect="off" enterkeyhint="search" aria-label="Wyszukaj adres lub zapisanego klienta"><button id="mic" data-act="mic" aria-label="Podyktuj adres"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button></div>
       <ul id="res"></ul>
     </div>
     <div class="lhead"><h2 id="count"></h2><button class="link danger" data-act="clear" id="clr">Nowa trasa</button></div>
@@ -273,6 +275,7 @@ function dayMs(k){const d=new Date();d.setHours(0,0,0,0);if(k==='tomorrow')d.set
 function isoDate(t){const d=new Date(t),p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())}
 const short=t=>new Date(t).toLocaleDateString('pl-PL',{weekday:'short',day:'numeric',month:'short'}).replace(',','');
 const wday=t=>{const s=new Date(t).toLocaleDateString('pl-PL',{weekday:'long'});return s.charAt(0).toUpperCase()+s.slice(1)};
+function effStart(){const d=dayStart();return (S.date||dayMs('today'))===dayMs('today')?Math.max(d,Date.now()):d}
 function lastDone(){return Math.max(0,...S.stops.filter(s=>s.status!=='todo').map(s=>s.at||0))}
 function svcOf(s){return s.svc==null?(+S.set.svc||0):+s.svc}
 function hoursTxt(s){return s.open&&s.close?s.open+'–'+s.close:s.open?'od '+s.open:s.close?'do '+s.close:''}
@@ -312,9 +315,9 @@ let tmpPin=null;
 map.on('contextmenu',async e=>{const ll=e.latlng,p={title:'Punkt na mapie',name:'',sub:ll.lat.toFixed(5)+', '+ll.lng.toFixed(5),lat:ll.lat,lng:ll.lng};
   if(tmpPin)map.removeLayer(tmpPin);
   const box=document.createElement('div');box.className='mpop';
-  const draw=()=>{box.innerHTML='<b>'+esc(dn(p))+'</b><small>'+esc((p.name?p.title+', ':'')+p.sub)+'</small><div class="mbtn"><button class="primary" data-m="add">Dodaj przystanek</button><button data-m="start">Ustaw jako start</button></div>'};
+  const draw=()=>{box.innerHTML='<b>'+esc(dn(p))+'</b><small>'+esc((p.name?p.title+', ':'')+p.sub)+'</small><div class="mbtn"><button class="primary" data-m="add">'+(S.mode==='edit'?'Ustaw tu nowy adres':'Dodaj przystanek')+'</button><button data-m="start">Ustaw jako start</button></div>'};
   draw();box.addEventListener('click',ev=>{const b=ev.target.closest('[data-m]');if(!b)return;ev.stopPropagation();map.removeLayer(tmpPin);tmpPin=null;
-    if(b.dataset.m==='start')S.mode='start';else S.mode='stop';add(p)});
+    if(b.dataset.m==='start')S.mode='start';else if(S.mode!=='edit')S.mode='stop';add(p)});
   tmpPin=L.marker(ll,{icon:L.divIcon({className:'',html:'<div class="pin tmp">+</div>',iconSize:[30,30],iconAnchor:[15,15]})}).addTo(map).bindPopup(box,{closeButton:true,autoPanPaddingTopLeft:[20,90],minWidth:220}).openPopup();
   tmpPin.on('popupclose',()=>{if(tmpPin){map.removeLayer(tmpPin);tmpPin=null}});
   try{const r=await fetch(NOM+'/reverse?format=jsonv2&addressdetails=1&accept-language=pl&zoom=18&lat='+ll.lat+'&lon='+ll.lng);const j=await r.json();if(j&&!j.error){const l=label(j);p.title=l.title;p.sub=l.sub;p.name=l.name;draw()}}catch(err){}});
@@ -349,7 +352,9 @@ async function geo(q){if(ctl)ctl.abort();ctl=new AbortController();const mine=lo
   catch(e){if(e.name!=='AbortError'){found=mine;if(mine.length)renderRes();else $('#res').innerHTML='<li class="muted">Nie mogę połączyć się z wyszukiwarką adresów. Sprawdź internet.</li>'}}}
 function renderRes(){$('#res').innerHTML=found.map((f,i)=>'<li><button data-act="pick" data-i="'+i+'"><b>'+esc(f.name||f.title)+'</b>'+(f.mine?' <span class="pill mem">Twój klient</span>':'')+'<small>'+esc((f.name?f.title+', ':'')+f.sub)+'</small></button></li>').join('')}
 function add(p){if(!p)return;
-  if(S.mode==='start'){S.start={title:dn(p),sub:p.name?p.title+(p.sub?', '+p.sub:''):p.sub,lat:p.lat,lng:p.lng};S.mode='stop';toast('Ustawiono punkt startowy')}
+  if(S.mode==='edit'){const s=S.stops.find(x=>x.id===S.editId);S.mode='stop';S.editId=null;
+    if(s){const ok=ckey(s),had=!!S.clients[ok];delete S.clients[ok];s.title=p.title;s.sub=p.sub;s.lat=p.lat;s.lng=p.lng;if(!s.name&&p.name)s.name=p.name;if(had||s.name)remember(s);open=s.id;toast('Zmieniono adres na: '+[p.title,p.sub].filter(Boolean).join(', '))}}
+  else if(S.mode==='start'){S.start={title:dn(p),sub:p.name?p.title+(p.sub?', '+p.sub:''):p.sub,lat:p.lat,lng:p.lng};S.mode='stop';toast('Ustawiono punkt startowy')}
   else{const st=normStop(p,false);const m=applyMemory(st);S.stops.push(st);toast(m?'Dodano – uzupełniono zapamiętane dane klienta':'Dodano: '+dn(st))}
   S.route=null;clearLegs();found=[];$('#q').value='';$('#res').innerHTML='';render();drawMap(true)}
 function locate(){return new Promise((ok,no)=>{if(!navigator.geolocation)return no(new Error('geo'));
@@ -385,7 +390,7 @@ async function optimize(origin,keep){
   busy(true);
   try{const pts=[o,...todo],back=S.set.end==='start';let M,road=true;
     try{M=await table(pts)}catch(e){M=hav(pts);road=false}
-    const base=origin?Date.now():(lastDone()||dayStart());
+    const base=origin?Date.now():(lastDone()||effStart());
     const win=todo.map(s=>({open:tod(s.open,base),close:tod(s.close,base),svc:svcOf(s)*60000}));
     let ord;
     if(keep)ord=todo.map((_,i)=>i+1);
@@ -398,8 +403,8 @@ async function optimize(origin,keep){
     if(road){try{const r=await route(seq);geo=r.geo;legs=r.legs}catch(e){}}
     if(!legs){legs=idx.slice(1).map((v,k)=>({dur:M.d[idx[k]][v],dist:M.m[idx[k]][v]}));geo=seq.map(p=>[p.lat,p.lng])}
     let dur=0,dist=0;sorted.forEach((s,k)=>{s.leg=legs[k]});legs.forEach(l=>{dur+=l.dur;dist+=l.dist});
-    S.route={geo,dur,dist,end:0,back:back?legs[legs.length-1]:null,from:origin?Date.now():0,approx:!road};S.dirty=false;open=null;
-    render();drawMap(true);toast(keep?'Przeliczono godziny':'Trasa ułożona')}
+    S.route={geo,dur,dist,end:0,back:back?legs[legs.length-1]:null,from:base,approx:!road};S.dirty=false;open=null;
+    render();drawMap(true);toast((keep?'Przeliczono godziny':'Trasa ułożona')+(!origin&&!lastDone()&&base>dayStart()+60000?' – liczę od teraz ('+hm(base)+')':''))}
   finally{busy(false)}}
 function recalc(){const last=Math.max(lastDone(),(S.route&&S.route.from)||0);let t=last||dayStart(),ok=!!S.route;
   for(const s of S.stops){s.wait=0;s.late=0;if(s.status!=='todo')continue;if(!ok||!s.leg){ok=false;s.eta=0;continue}
@@ -431,6 +436,7 @@ function importRoute(d){const stops=(Array.isArray(d.stops)?d.stops:[]).filter(o
   if(S.route&&stops.some(s=>s.status==='todo'&&!s.leg))S.route=null;
   if(+d.date>0)S.date=+d.date;else if(!S.date)S.date=dayMs('today');S.name=String(d.name||'').slice(0,60);
   importSet(d.set);importClients(d.clients);S.dirty=false;S.tab='plan';open=null;
+  if(S.route&&!lastDone())S.route.from=effStart();
   render();drawMap(true);toast('Wczytano trasę: '+stops.length+' '+pl(stops.length,'przystanek','przystanki','przystanków')+(had?' (poprzednia jest w historii)':''))}
 function importBackup(d){const c=importClients(d.clients),h=importHistory(d.history);importSet(d.set);render();
   toast('Wczytano kopię: '+c+' '+pl(c,'klient','klientów','klientów')+', '+h+' '+pl(h,'trasa','trasy','tras'))}
@@ -450,11 +456,13 @@ function stopLi(s,i){const o=open===s.id,mem=!!S.clients[ckey(s)];
     (s.open||s.close?'<button class="link" data-act="clrh" data-id="'+s.id+'">Wyczyść godziny otwarcia</button>':'')+
     '<label>Notatka<textarea data-f="note" data-id="'+s.id+'" rows="2" placeholder="np. kod do bramy, piętro, zostawić u sąsiada">'+esc(s.note)+'</textarea></label>'+
     '<p class="small">'+(mem?'Nazwa, godziny, czas i notatka są zapamiętane dla tego klienta. <button class="link" data-act="forget" data-id="'+s.id+'">Zapomnij</button>':'Jeśli wpiszesz nazwę, godziny, czas lub notatkę, aplikacja zapamięta je dla tego klienta.')+' Pozycja obowiązuje tylko dziś.</p>'+
-    '<div class="tools"><button data-act="up" data-id="'+s.id+'" aria-label="Przesuń wyżej"'+(i?'':' disabled')+'>↑</button><button data-act="down" data-id="'+s.id+'" aria-label="Przesuń niżej"'+(i<S.stops.length-1?'':' disabled')+'>↓</button><a class="btn" href="'+navUrl(s)+'" target="_blank" rel="noopener">Nawiguj</a>'+(s.status!=='todo'?'<button data-act="reopen" data-id="'+s.id+'">Przywróć</button>':'')+'<button class="danger" data-act="del" data-id="'+s.id+'">Usuń</button></div></div>':'')+'</li>'}
+    '<div class="tools"><button data-act="up" data-id="'+s.id+'" aria-label="Przesuń wyżej"'+(i?'':' disabled')+'>↑</button><button data-act="down" data-id="'+s.id+'" aria-label="Przesuń niżej"'+(i<S.stops.length-1?'':' disabled')+'>↓</button><button data-act="editAddr" data-id="'+s.id+'">Zmień adres</button><a class="btn" href="'+navUrl(s)+'" target="_blank" rel="noopener">Nawiguj</a>'+(s.status!=='todo'?'<button data-act="reopen" data-id="'+s.id+'">Przywróć</button>':'')+'<button class="danger" data-act="del" data-id="'+s.id+'">Usuń</button></div></div>':'')+'</li>'}
 function renderPlan(){const st=S.start;
   $('#startBox').innerHTML=st?'<div class="row start"><span class="pin sm start">S</span><div class="grow"><b>'+esc(st.title)+'</b><small>'+esc(st.sub||'Punkt startowy')+'</small></div><button class="ghost" data-act="startMenu">Zmień</button></div>'+(S.mode==='startMenu'?'<div class="duo" style="margin-top:8px"><button data-act="here">Moja lokalizacja</button><button data-act="startSearch">Wpisz adres</button></div>':'')
     :'<div class="row start"><span class="pin sm start">S</span><div class="grow"><b>Skąd ruszasz?</b><small>Ustaw punkt startowy trasy</small></div></div><div class="duo" style="margin-top:8px"><button data-act="here">Moja lokalizacja</button><button data-act="startSearch">Wpisz adres</button></div>';
-  $('#q').placeholder=S.mode==='start'?'Adres punktu startowego…':'Dodaj przystanek – adres lub nazwa klienta…';$('#modeTag').hidden=S.mode!=='start';
+  const es=S.mode==='edit'&&S.stops.find(x=>x.id===S.editId);if(S.mode==='edit'&&!es)S.mode='stop';
+  $('#q').placeholder=S.mode==='start'?'Adres punktu startowego…':es?'Popraw adres, np. dopisz numer…':'Dodaj przystanek – adres lub nazwa klienta…';
+  $('#modeTag').hidden=!(S.mode==='start'||es);$('#modeTxt').textContent=es?'Zmieniasz adres: '+dn(es):'Ustawiasz punkt startowy';
   const n=S.stops.length,todo=S.stops.filter(s=>s.status==='todo').length;
   $('#count').textContent=n?n+' '+pl(n,'przystanek','przystanki','przystanków'):'Przystanki';$('#clr').hidden=false;
   
@@ -517,7 +525,7 @@ document.addEventListener('change',async e=>{const ds=e.target.dataset||{};
     render();drawMap();return}
   const k=ds.set;if(!k)return;
   if(k==='svc')S.set.svc=clampSvc(e.target.value)||0;else if(k==='day'){if(validHM(e.target.value))S.set.day=e.target.value}else S.set[k]=e.target.value;
-  if(k==='end'&&S.route)S.dirty=true;render();
+  if(k==='end'&&S.route)S.dirty=true;if(k==='day'&&S.route&&!lastDone())S.route.from=effStart();render();
   if(k==='nav')toast('Nawigacja: '+navName());if(k==='day'||k==='svc')toast('Godziny przeliczone')});
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=b.dataset.id,s=S.stops.find(x=>x.id===id);
   switch(a){
@@ -525,7 +533,9 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
   case'startMenu':S.mode=S.mode==='startMenu'?'stop':'startMenu';render();break;
   case'here':toast('Ustalam lokalizację…');try{S.start=await locate();S.mode='stop';S.route=null;clearLegs();render();drawMap(true);toast('Start: Twoja lokalizacja')}catch(err){toast('Brak dostępu do lokalizacji – wpisz adres startu')}break;
   case'startSearch':S.mode='start';render();$('#q').focus();break;
-  case'cancelStart':S.mode='stop';render();break;
+  case'cancelStart':S.mode='stop';S.editId=null;$('#q').value='';found=[];$('#res').innerHTML='';render();break;
+  case'editAddr':if(s){S.mode='edit';S.editId=s.id;const q=$('#q');q.value=s.title+(s.sub?', '+s.sub:'');render();prepSearch();q.focus();try{q.setSelectionRange(s.title.length,s.title.length)}catch(err){}found=[];toast('Dopisz lub popraw adres i wybierz go z listy')}break;
+  case'mic':startVoice();break;
   case'pick':add(found[+b.dataset.i]);break;
   case'toggle':open=open===id?null:id;render();if(s&&open)focusPt(s.lat,s.lng,16);break;
   case'up':case'down':{const i=S.stops.indexOf(s),j=a==='up'?i-1:i+1;if(j<0||j>=S.stops.length)break;[S.stops[i],S.stops[j]]=[S.stops[j],S.stops[i]];if(S.route)S.dirty=true;render();drawMap();break}
@@ -577,7 +587,7 @@ function renderCreate(){if(!C)return;const pd=dayMs('pick');
     (C.carry?'<div class="carry card"><div class="row"><small>Zaznaczono '+C.sel.size+' z '+C.src.stops.length+'</small><span><button class="link" data-act="cAll">Wszystkie</button><button class="link" data-act="cNone">Żadne</button></span></div><ul class="mini">'+C.src.stops.map((x,i)=>'<li><label class="ck"><input type="checkbox" data-ci="'+i+'"'+(C.sel.has(i)?' checked':'')+'><span class="grow">'+esc(dn(x))+'<small>'+(x.status==='done'?'dostarczony':x.status==='fail'?'nieudany: '+esc(x.reason):'niedostarczony')+'</small></span></label></li>').join('')+'</ul></div>':''):'';
   const n=C.carry&&src?C.sel.size:0;$('#cOk').textContent=C.mode==='edit'?'Zapisz':'Utwórz trasę'+(n?' z '+n+' '+pl(n,'przystankiem','przystankami','przystankami'):'')}
 function confirmCreate(){const d=dayMs(C.day);if(!d)return toast('Wybierz datę z kalendarza');const name=$('#cName').value.trim().slice(0,60);
-  if(C.mode==='edit'){if(S.date!==d&&S.route)S.route.from=0;S.date=d;S.name=name;closeCreate();render();return toast('Zapisano: '+(name||wday(d))+', '+short(d))}
+  if(C.mode==='edit'){const ch=S.date!==d;S.date=d;if(ch&&S.route&&!lastDone())S.route.from=effStart();S.name=name;closeCreate();render();return toast('Zapisano: '+(name||wday(d))+', '+short(d))}
   const carried=C.carry&&C.src?C.src.stops.filter((x,i)=>C.sel.has(i)&&okPt(x)).map(x=>{const st=normStop(x,false);applyMemory(st);return st}):[];
   const had=S.stops.length;archive();S.stops=carried;S.route=null;S.dirty=false;open=null;histOpen=null;S.date=d;S.name=name;S.tab='plan';S.mode='stop';
   closeCreate();render();drawMap(true);snapTo('mid');$('#scroll').scrollTop=0;toast('Utworzono trasę: '+(name||wday(d))+', '+short(d)+(had?' – poprzednia jest w historii':''))}
@@ -596,6 +606,16 @@ function endDrag(){if(!drag)return;const d=drag;drag=null;
   if(!d.moved)return snapTo(SN==='low'?'mid':SN==='mid'?'full':'mid');
   const s=snaps(),proj=curY+d.v*220;let best=SN,bd=Infinity;for(const k in s){const dd=Math.abs(s[k]-proj);if(dd<bd){bd=dd;best=k}}snapTo(best)}
 grip.addEventListener('pointerup',endDrag);grip.addEventListener('pointercancel',endDrag);
+let rec=null;
+function startVoice(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){$('#q').focus();return toast('Stuknij mikrofon na klawiaturze iPhone’a i podyktuj adres')}
+  if(rec){try{rec.stop()}catch(e){}return}
+  try{rec=new SR();rec.lang='pl-PL';rec.interimResults=true;rec.maxAlternatives=1;rec.continuous=false;$('#mic').classList.add('on');prepSearch();
+    rec.onresult=e=>{let t='';for(const r of e.results)t+=r[0].transcript;$('#q').value=t.replace(/\.$/,'')};
+    rec.onerror=e=>{toast(/not-allowed/.test(e.error)?'Brak zgody na mikrofon – użyj mikrofonu na klawiaturze':e.error==='no-speech'?'Nic nie usłyszałam – spróbuj jeszcze raz':'Dyktowanie nie zadziałało – użyj mikrofonu na klawiaturze')};
+    rec.onend=()=>{rec=null;$('#mic').classList.remove('on');const q=$('#q').value.trim();if(q.length>=3){clearTimeout(tmr);found=localMatches(q);renderRes();geo(q)}};
+    rec.start();toast('Mów adres…')}
+  catch(err){rec=null;$('#mic').classList.remove('on');$('#q').focus();toast('Stuknij mikrofon na klawiaturze iPhone’a i podyktuj adres')}}
 /* iOS keyboard: put the search field near the top BEFORE the keyboard opens, then undo any page shift Safari adds */
 const vv=window.visualViewport;
 function prepSearch(){if(wide())return;if(SN!=='full')snapTo('full',false);const sc=$('#scroll'),se=$('.search');sc.scrollTop+=se.getBoundingClientRect().top-sc.getBoundingClientRect().top-6}
