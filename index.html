@@ -123,6 +123,7 @@ h3{margin:6px 0 0;font-size:15px;color:var(--mute);font-weight:600}
 .note2{margin:0;font-size:14px;background:light-dark(#fff0c2,#41381f);border-radius:12px;padding:10px 12px}
 .pin.latec{box-shadow:0 0 0 4px var(--bad),0 2px 6px rgba(0,0,0,.35)}
 .lt{color:var(--bad)}
+.addr{color:var(--ink);opacity:.8;font-size:14px}.mini .addr{font-size:13px}
 .pin.tmp{background:var(--route);font-size:18px}
 .mpop{display:grid;gap:4px;font:15px/1.35 Archivo,sans-serif;min-width:200px}.mpop small{color:#666}
 .mbtn{display:grid;gap:6px;margin-top:8px}.mbtn button{min-height:42px;font-size:15px}
@@ -285,6 +286,8 @@ function label(x){const a=x.address||{};const st=[a.road||a.pedestrian||a.footwa
   const poi=x.name&&!['place','highway','boundary','building','landuse'].includes(x.category)?String(x.name):'';
   return{title:st||x.name||parts[0]||'Adres',name:poi&&poi!==st?poi:'',sub:[a.postcode,city].filter(Boolean).join(' ')||parts.slice(1,3).join(', ')}}
 function dn(s){return s.name||s.title}
+function addr(s){return s.name?[s.title,s.sub].filter(Boolean).join(', '):(s.sub||'')}
+function addrHtml(s){const a=addr(s);return a?'<small class="addr">'+esc(a)+'</small>':''}
 const PHOTON='https://photon.komoot.io';
 function plabel(f){const p=f.properties||{},st=[p.street,p.housenumber].filter(Boolean).join(' '),city=p.city||p.town||p.village||p.locality||p.district||p.county||'';
   const isPlace=['place','highway','boundary','building'].includes(p.osm_key);const name=!isPlace&&p.name?String(p.name):'';
@@ -438,8 +441,8 @@ function pills(s){const ht=hoursTxt(s);return(s.pos?'<span class="pill pos">Pozy
 function stopLi(s,i){const o=open===s.id,mem=!!S.clients[ckey(s)];
   const meta=s.status==='done'?'Dostarczono o '+hm(s.at):s.status==='fail'?'Nieudane: '+s.reason:(s.eta?'przyjazd ok. '+hm(s.eta)+' · ':'')+(s.leg?fmtDur(s.leg.dur)+' jazdy · ':'')+svcOf(s)+' min u klienta';
   const pp=pills(s);
-  return '<li class="stop '+s.status+'"><button class="sbtn" data-act="toggle" data-id="'+s.id+'" aria-expanded="'+o+'"><span class="pin sm '+s.status+'">'+(i+1)+'</span><span class="grow"><b>'+esc(dn(s))+'</b><small>'+esc(meta)+'</small>'+(pp?'<span class="pills">'+pp+'</span>':'')+(s.note?'<small class="note">'+esc(s.note)+'</small>':'')+'</span></button>'+
-  (o?'<div class="edit"><label>Nazwa klienta (opcjonalnie)<input type="text" maxlength="80" data-f="name" data-id="'+s.id+'" value="'+esc(s.name)+'" placeholder="np. Lewiatan Kikół" autocomplete="off"></label>'+(s.name?'<small>Adres: '+esc(s.title+(s.sub?', '+s.sub:''))+'</small>':'')+'<div class="grid2">'+
+  return '<li class="stop '+s.status+'"><button class="sbtn" data-act="toggle" data-id="'+s.id+'" aria-expanded="'+o+'"><span class="pin sm '+s.status+'">'+(i+1)+'</span><span class="grow"><b>'+esc(dn(s))+'</b>'+addrHtml(s)+'<small>'+esc(meta)+'</small>'+(pp?'<span class="pills">'+pp+'</span>':'')+(s.note?'<small class="note">'+esc(s.note)+'</small>':'')+'</span></button>'+
+  (o?'<div class="edit"><label>Nazwa klienta (opcjonalnie)<input type="text" maxlength="80" data-f="name" data-id="'+s.id+'" value="'+esc(s.name)+'" placeholder="np. Lewiatan Kikół" autocomplete="off"></label>'+'<div class="grid2">'+
     '<label>Pozycja obowiązkowa<input type="number" min="1" max="99" inputmode="numeric" data-f="pos" data-id="'+s.id+'" value="'+(s.pos||'')+'" placeholder="auto"></label>'+
     '<label>Czas u klienta (min)<input type="number" min="0" max="240" inputmode="numeric" data-f="svc" data-id="'+s.id+'" value="'+(s.svc==null?'':s.svc)+'" placeholder="domyślnie '+(+S.set.svc||0)+'"></label>'+
     '<label>Otwarte od<input type="time" data-f="open" data-id="'+s.id+'" value="'+esc(s.open)+'"></label>'+
@@ -466,7 +469,7 @@ function renderPlan(){const st=S.start;
   $('#histN').textContent=S.history.length;
   $('#histList').innerHTML=S.history.length?S.history.map(h=>{const ok=h.stops.filter(s=>s.status==='done').length,bad=h.stops.filter(s=>s.status==='fail').length,o=histOpen===h.id;
     return '<li class="hcard"><button class="sbtn" data-act="hopen" data-id="'+esc(h.id)+'" aria-expanded="'+o+'"><span class="grow"><b>'+(h.name?esc(h.name)+' · ':'')+esc(fmtDate(h.date))+'</b><small>'+h.stops.length+' '+pl(h.stops.length,'przystanek','przystanki','przystanków')+' · '+ok+' dostarcz. · '+bad+' nieudane'+(h.dist?' · '+fmtKm(h.dist):'')+'</small></span></button>'+
-    (o?'<ul class="mini">'+h.stops.map((s,i)=>'<li><span class="pin sm '+(STATUSES.includes(s.status)?s.status:'todo')+'">'+(i+1)+'</span><span class="grow">'+esc(dn(s))+'<small>'+(s.status==='done'?'Dostarczono '+hm(s.at):s.status==='fail'?'Nieudane: '+esc(s.reason):'Niedostarczone')+'</small></span></li>').join('')+'</ul><div class="tools"><button data-act="hreuse" data-id="'+esc(h.id)+'">Użyj ponownie</button><button class="danger" data-act="hdel" data-id="'+esc(h.id)+'">'+(arm==='hdel'+h.id?'Na pewno usunąć?':'Usuń')+'</button></div>':'')+'</li>'}).join(''):'<li class="muted">Zakończone trasy pojawią się tutaj po wciśnięciu „Nowa trasa”.</li>';
+    (o?'<ul class="mini">'+h.stops.map((s,i)=>'<li><span class="pin sm '+(STATUSES.includes(s.status)?s.status:'todo')+'">'+(i+1)+'</span><span class="grow">'+esc(dn(s))+addrHtml(s)+'<small>'+(s.status==='done'?'Dostarczono '+hm(s.at):s.status==='fail'?'Nieudane: '+esc(s.reason):'Niedostarczone')+'</small></span></li>').join('')+'</ul><div class="tools"><button data-act="hreuse" data-id="'+esc(h.id)+'">Użyj ponownie</button><button class="danger" data-act="hdel" data-id="'+esc(h.id)+'">'+(arm==='hdel'+h.id?'Na pewno usunąć?':'Usuń')+'</button></div>':'')+'</li>'}).join(''):'<li class="muted">Zakończone trasy pojawią się tutaj po wciśnięciu „Nowa trasa”.</li>';
   $('#lastB').textContent=S.lastBackup?'Ostatnia kopia: '+fmtDate(S.lastBackup)+', '+hm(S.lastBackup):'Nie zrobiłaś jeszcze kopii zapasowej.'}
 function renderDrive(){const n=S.stops.length,done=S.stops.filter(s=>s.status!=='todo').length,ok=S.stops.filter(s=>s.status==='done').length;
   const next=S.stops.find(s=>s.status==='todo'),todo=S.stops.filter(s=>s.status==='todo');
@@ -479,8 +482,8 @@ function renderDrive(){const n=S.stops.length,done=S.stops.filter(s=>s.status!==
     (failFor===next.id?'<div class="reasons"><p>Dlaczego się nie udało?</p>'+REASONS.map(r=>'<button data-act="failr" data-r="'+esc(r)+'">'+esc(r)+'</button>').join('')+'<button class="ghost" data-act="failx" style="grid-column:1/-1">Anuluj</button></div>'
      :'<div class="duo"><button class="ok big" data-act="done" data-id="'+next.id+'">Dostarczone</button><button class="bad big" data-act="fail" data-id="'+next.id+'">Nieudane</button></div>')+'</div>'}
   const later=todo.slice(1),fin=S.stops.filter(s=>s.status!=='todo');
-  $('#up').innerHTML=(later.length?'<h3>Dalej ('+later.length+')</h3><ul class="mini">'+later.map(s=>'<li><span class="pin sm">'+(S.stops.indexOf(s)+1)+'</span><span class="grow">'+esc(dn(s))+(s.late>=60000?'<small class="lt">spóźnienie '+mins(s.late)+' min</small>':s.wait>=60000?'<small>czekasz '+mins(s.wait)+' min</small>':'')+'</span><small>'+(s.eta?hm(s.eta):'')+'</small></li>').join('')+'</ul>':'')+
-   (fin.length?'<h3>Zakończone ('+fin.length+')</h3><ul class="mini">'+fin.map(s=>'<li><span class="pin sm '+s.status+'">'+(S.stops.indexOf(s)+1)+'</span><span class="grow">'+esc(dn(s))+'<small>'+(s.status==='done'?'Dostarczono '+hm(s.at):esc(s.reason))+'</small></span><button class="link" data-act="reopen" data-id="'+s.id+'">Przywróć</button></li>').join('')+'</ul>':'')}
+  $('#up').innerHTML=(later.length?'<h3>Dalej ('+later.length+')</h3><ul class="mini">'+later.map(s=>'<li><span class="pin sm">'+(S.stops.indexOf(s)+1)+'</span><span class="grow">'+esc(dn(s))+addrHtml(s)+(s.late>=60000?'<small class="lt">spóźnienie '+mins(s.late)+' min</small>':s.wait>=60000?'<small>czekasz '+mins(s.wait)+' min</small>':'')+'</span><small>'+(s.eta?hm(s.eta):'')+'</small></li>').join('')+'</ul>':'')+
+   (fin.length?'<h3>Zakończone ('+fin.length+')</h3><ul class="mini">'+fin.map(s=>'<li><span class="pin sm '+s.status+'">'+(S.stops.indexOf(s)+1)+'</span><span class="grow">'+esc(dn(s))+addrHtml(s)+'<small>'+(s.status==='done'?'Dostarczono '+hm(s.at):esc(s.reason))+'</small></span><button class="link" data-act="reopen" data-id="'+s.id+'">Przywróć</button></li>').join('')+'</ul>':'')}
 function renderHead(){const d=S.date||dayMs('today'),td=dayMs('today');
   $('#rname').textContent=S.name||wday(d);
   const r=$('#rdate');r.textContent=short(d)+(d===td?' · dziś':d===td+864e5||d===dayMs('tomorrow')?' · jutro':d<td?' · trasa z przeszłości':'');r.className=d<td?'past':''}
