@@ -342,7 +342,9 @@ function focusPt(lat,lng,z){map.fitBounds([[lat,lng],[lat,lng]],{...fitPad(),max
 
 /* ---------- search ---------- */
 function localMatches(q){q=q.toLowerCase();return Object.values(S.clients).filter(c=>okPt(c)&&((c.name||'')+' '+c.title+' '+c.sub).toLowerCase().includes(q)).slice(0,4).map(c=>({name:c.name||'',title:c.title,sub:c.sub,lat:+c.lat,lng:+c.lng,mine:true}))}
-async function geo(q){if(ctl)ctl.abort();ctl=new AbortController();const mine=localMatches(q);
+const NUMW={zero:0,jeden:1,jedna:1,jedno:1,dwa:2,dwie:2,trzy:3,cztery:4,'pięć':5,'sześć':6,siedem:7,osiem:8,'dziewięć':9,'dziesięć':10,'jedenaście':11,'dwanaście':12,'trzynaście':13,'czternaście':14,'piętnaście':15,'szesnaście':16,'siedemnaście':17,'osiemnaście':18,'dziewiętnaście':19};
+function numFix(q){return String(q).split(/([\s,]+)/).map(w=>{const k=w.toLowerCase();return Object.prototype.hasOwnProperty.call(NUMW,k)?String(NUMW[k]):w}).join('')}
+async function geo(q){q=numFix(q);if(ctl)ctl.abort();ctl=new AbortController();const mine=localMatches(q);
   if(!mine.length)$('#res').innerHTML='<li class="muted">Szukam…</li>';
   try{const cc=S.set.cc?'&countrycodes='+encodeURIComponent(S.set.cc):'';
     const bias=S.start?'&lat='+(+S.start.lat).toFixed(4)+'&lon='+(+S.start.lng).toFixed(4):'';
@@ -627,7 +629,7 @@ function startVoice(){const SR=window.SpeechRecognition||window.webkitSpeechReco
   try{rec=new SR();rec.lang='pl-PL';rec.interimResults=true;rec.maxAlternatives=1;rec.continuous=false;$('#mic').classList.add('on');prepSearch();
     rec.onresult=e=>{let t='';for(const r of e.results)t+=r[0].transcript;$('#q').value=t.replace(/\.$/,'')};
     rec.onerror=e=>{toast(/not-allowed/.test(e.error)?'Brak zgody na mikrofon – użyj mikrofonu na klawiaturze':e.error==='no-speech'?'Nic nie usłyszałam – spróbuj jeszcze raz':'Dyktowanie nie zadziałało – użyj mikrofonu na klawiaturze')};
-    rec.onend=()=>{rec=null;$('#mic').classList.remove('on');const q=$('#q').value.trim();if(q.length>=3){clearTimeout(tmr);found=localMatches(q);renderRes();geo(q)}};
+    rec.onend=()=>{rec=null;$('#mic').classList.remove('on');$('#q').value=numFix($('#q').value);const q=$('#q').value.trim();if(q.length>=3){clearTimeout(tmr);found=localMatches(q);renderRes();geo(q)}};
     rec.start();toast('Mów adres…')}
   catch(err){rec=null;$('#mic').classList.remove('on');$('#q').focus();toast('Stuknij mikrofon na klawiaturze iPhone’a i podyktuj adres')}}
 /* iOS keyboard: put the search field near the top BEFORE the keyboard opens, then undo any page shift Safari adds */
